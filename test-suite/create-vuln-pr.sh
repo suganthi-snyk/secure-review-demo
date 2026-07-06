@@ -15,17 +15,17 @@ VULN_PACKAGES=(
   "request|2.88.2|GHSA-p8p7-x288-28g6"   # no known fix; last npm release is affected
 )
 
-echo "==> Syncing ${BASE_BRANCH} from origin"
-git fetch origin --prune
+echo "==> Syncing ${BASE_BRANCH} from suga-snyk"
+git fetch suga-snyk --prune
 git checkout "$BASE_BRANCH"
-git pull --ff-only origin "$BASE_BRANCH"
+git pull --ff-only suga-snyk "$BASE_BRANCH"
 
 echo "==> Deleting existing ${BRANCH} branch (local and remote)"
 if git show-ref --verify --quiet "refs/heads/${BRANCH}"; then
   git branch -D "$BRANCH"
 fi
-if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null 2>&1; then
-  git push origin --delete "$BRANCH"
+if git ls-remote --exit-code --heads suga-snyk "$BRANCH" >/dev/null 2>&1; then
+  git push suga-snyk --delete "$BRANCH"
 fi
 
 git checkout -b "$BRANCH"
@@ -72,9 +72,9 @@ EOF
 )"
 
 echo "==> Pushing ${BRANCH}"
-git push -u origin "$BRANCH"
+git push -u suga-snyk "$BRANCH"
 
-REPO="$(git remote get-url origin | sed -E 's#.*[:/]([^/]+)/([^/.]+)(\.git)?#\1/\2#')"
+REPO="$(git remote get-url suga-snyk | sed -E 's#.*[:/]([^/]+)/([^/.]+)(\.git)?#\1/\2#')"
 COMPARE_URL="https://github.com/${REPO}/compare/${BASE_BRANCH}...${BRANCH}?expand=1"
 
 echo "==> Open a pull request"
